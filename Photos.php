@@ -99,24 +99,22 @@ class Photos {
     }
 
     public function updatePhotoInProject(
-        ?string $tableName = null,
-        ?int $photoId = null,
-        mixed $photoData = null
+        string $tableName,
+        int $photoId,
+        ?string $filePath = null,
+        ?string $title = null,
+        ?string $description = null,
+        ?array $tags = null
     ): mixed {
         $this->ctx->requireTokens();
-        $path = "/api/v1/photos_update";
-        $query = [];
-        if ($tableName !== null) $query['table_name'] = $tableName;
-        if ($photoId !== null) $query['photo_id'] = $photoId;
-        if ($photoData !== null) $query['photo_data'] = $photoData;
-        if ($query) {
-            $pairs = [];
-            foreach ($query as $k => $v) {
-                foreach ((is_array($v) ? $v : [$v]) as $vv) $pairs[] = rawurlencode($k) . '=' . rawurlencode((string)$vv);
-            }
-            $path .= '?' . implode('&', $pairs);
-        }
-        return $this->ctx->client->request($path, 'PUT', $this->ctx->accessToken, $this->ctx->refreshToken)->data;
+        $path = "/api/v1/photos_update/" . rawurlencode((string)$tableName) . "/id/" . rawurlencode((string)$photoId);
+        $body = array_filter([
+            'file_path' => $filePath,
+            'title' => $title,
+            'description' => $description,
+            'tags' => $tags,
+        ], fn($v) => $v !== null);
+        return $this->ctx->client->request($path, 'PUT', $this->ctx->accessToken, $this->ctx->refreshToken, $body)->data;
     }
 
     public function updatePhotoRanking(

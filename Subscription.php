@@ -11,8 +11,8 @@ class Subscription {
 
     public function createSubscription(
         string $projectTableName,
-        string $callbackUrl,
-        array $targets
+        array $targets,
+        ?string $callbackUrl = null
     ): mixed {
         $this->ctx->requireTokens();
         $path = "/api/v1/subscriptions";
