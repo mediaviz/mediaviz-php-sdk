@@ -75,6 +75,7 @@ class MediaVizClient {
     public readonly Health $health;
     public readonly Keywords $keywords;
     public readonly OauthAuthorization $oAuthAuthorization;
+    public readonly OauthClients $oAuthClients;
     public readonly OauthToken $oAuthToken;
     public readonly OauthLogin $oauthLogin;
     public readonly Person $person;
@@ -120,6 +121,7 @@ class MediaVizClient {
         $this->health = new Health($ctx);
         $this->keywords = new Keywords($ctx);
         $this->oAuthAuthorization = new OauthAuthorization($ctx);
+        $this->oAuthClients = new OauthClients($ctx);
         $this->oAuthToken = new OauthToken($ctx);
         $this->oauthLogin = new OauthLogin($ctx);
         $this->person = new Person($ctx);
