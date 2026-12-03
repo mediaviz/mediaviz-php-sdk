@@ -84,6 +84,7 @@ class MediaVizClient {
     public readonly Projects $projects;
     public readonly Search $search;
     public readonly Subscription $subscription;
+    public readonly ThemedAlbums $themedAlbums;
     public readonly Users $users;
     public readonly \MediaVizWebhooks\WebhookConsumer $webhooks;
 
@@ -130,6 +131,7 @@ class MediaVizClient {
         $this->projects = new Projects($ctx);
         $this->search = new Search($ctx);
         $this->subscription = new Subscription($ctx);
+        $this->themedAlbums = new ThemedAlbums($ctx);
         $this->users = new Users($ctx);
         $this->webhooks = new \MediaVizWebhooks\WebhookConsumer($ctx, $this->subscription);
     }

@@ -24,6 +24,7 @@ class Search {
         mixed $dateOrder = null,
         mixed $customAlbumId = null,
         mixed $bestOfSimilarSetsOnly = null,
+        mixed $themedAlbumId = null,
         mixed $curatedAlbumId = null,
         mixed $splitByTier = null
     ): mixed {
@@ -43,6 +44,7 @@ class Search {
         if ($dateOrder !== null) $query['date_order'] = $dateOrder;
         if ($customAlbumId !== null) $query['custom_album_id'] = $customAlbumId;
         if ($bestOfSimilarSetsOnly !== null) $query['best_of_similar_sets_only'] = $bestOfSimilarSetsOnly;
+        if ($themedAlbumId !== null) $query['themed_album_id'] = $themedAlbumId;
         if ($curatedAlbumId !== null) $query['curated_album_id'] = $curatedAlbumId;
         if ($splitByTier !== null) $query['split_by_tier'] = $splitByTier;
         if ($query) {
@@ -189,6 +191,7 @@ class Search {
         mixed $dateOrder = null,
         mixed $customAlbumId = null,
         mixed $bestOfSimilarSetsOnly = null,
+        mixed $themedAlbumId = null,
         mixed $curatedAlbumId = null,
         mixed $splitByTier = null
     ): mixed {
@@ -209,6 +212,7 @@ class Search {
         if ($dateOrder !== null) $query['date_order'] = $dateOrder;
         if ($customAlbumId !== null) $query['custom_album_id'] = $customAlbumId;
         if ($bestOfSimilarSetsOnly !== null) $query['best_of_similar_sets_only'] = $bestOfSimilarSetsOnly;
+        if ($themedAlbumId !== null) $query['themed_album_id'] = $themedAlbumId;
         if ($curatedAlbumId !== null) $query['curated_album_id'] = $curatedAlbumId;
         if ($splitByTier !== null) $query['split_by_tier'] = $splitByTier;
         if ($query) {
